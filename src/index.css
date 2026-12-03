@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --nb-canvas: #e4ede0;
+    --nb-surface: #fbfdf9;
+    --nb-panel: #ffffff;
+    --nb-muted: #eef3ea;
+    --nb-tray: #e4e9df;
+    --nb-lime: #bce34a;
+    --nb-lime-hover: #aee026;
+    --nb-lime-soft: #eff7d4;
+    --nb-ink: #141812;
+    --nb-ink-muted: #525b4e;
+    --nb-border-strong: #1c211a;
+    --nb-border-grid: #d2dbd0;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--nb-canvas);
+    background-image: radial-gradient(
+      rgba(20, 24, 18, 0.06) 1px,
+      transparent 0
+    );
+    background-size: 20px 20px;
+    color: var(--nb-ink);
+    font-family:
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.nb-mono {
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace;
+}
+
+@keyframes nb-page-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nb-route-sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    transform-origin: left;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: right;
+    opacity: 0;
+  }
+}
+
+@keyframes nb-tab-pop {
+  0% {
+    transform: scale(0.94);
+    box-shadow: 0 0 0 4px rgba(188, 227, 74, 0.55);
+  }
+  60% {
+    transform: scale(1.03);
+    box-shadow: 0 1px 0 #141812, 0 0 0 2px rgba(188, 227, 74, 0.25);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 1px 0 #141812;
+  }
+}
+
+.nb-page-transition {
+  animation: nb-page-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.nb-route-sweep-bar {
+  animation: nb-route-sweep 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nb-tab-active-anim {
+  animation: nb-tab-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-page-transition,
+  .nb-route-sweep-bar,
+  .nb-tab-active-anim {
+    animation: none !important;
+  }
+}
